@@ -2,7 +2,7 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ page.title | escape }} · {{ site.title }}</title>
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
-<body><header><a href="/">✳ &nbsp;{{ site.title }}</a><button id="mode" aria-label="색상 모드 변경">◐</button></header>
+<body><header><a href="/">{{ site.title }}</a><button id="mode" aria-label="색상 모드 변경">◐</button></header>
 <main><article><small>{{ page.section | escape }} · {{ page.date | date: "%Y.%m.%d" }}</small>
 <h1>{{ page.title | escape }}</h1>{{ content }}
 <a href="/">← 글 목록</a></article></main>

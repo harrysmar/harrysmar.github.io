@@ -1,5 +1,4 @@
 ---
-title: 기록
 layout: null
 ---
 <!doctype html>
@@ -7,13 +6,13 @@ layout: null
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }} · {{ site.title | escape }}</title>
+<title>{{ site.title | escape }}</title>
 <link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <style>.row:first-child { border-top: 0; }</style>
 </head>
 <body>
 <header>
-<a href="{{ '/' | relative_url }}">✳ &nbsp;{{ site.title | escape }}</a>
+<a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
 <button id="mode" aria-label="색상 모드 변경">◐</button>
 </header>
 <main aria-label="게시글 목록">
