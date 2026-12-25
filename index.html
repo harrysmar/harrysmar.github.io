@@ -1,0 +1,32 @@
+---
+title: 기록
+layout: null
+---
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }} · {{ site.title }}</title>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<body><header><a href="{{ '/' | relative_url }}">✳ &nbsp;{{ site.title }}</a><button id="mode" aria-label="색상 모드 변경">◐</button></header>
+<main><section><div><h1>Ken’s Journal</h1><p>일상에서 떠오른 생각과 은하에 관한 질문들.</p></div>
+<svg viewBox="0 0 200 145" aria-hidden="true" fill="none" stroke="currentColor"><g transform="rotate(-28 100 72)">
+<ellipse cx="100" cy="72" rx="105" ry="45" stroke-dasharray="2 4"/><ellipse cx="100" cy="72" rx="87" ry="32"/><ellipse cx="100" cy="72" rx="65" ry="19"/><circle cx="100" cy="72" r="10" fill="currentColor"/><circle cx="187" cy="72" r="4" fill="currentColor"/></g><path d="M38 12v22m-11-11h22m115 84v14m-7-7h14"/></svg></section>
+<nav aria-label="분류"><button aria-pressed="true">전체</button></nav>
+<div id="list">
+{% for post in site.posts %}
+<a class="row" href="{{ post.url | relative_url }}"><time>{{ post.date | date: "%Y.%m.%d" }}</time><strong>{{ post.title | escape }}</strong><small>{{ post.section | escape }}</small></a>
+{% else %}<p style="padding:30px 0;border-top:1px solid var(--line)">아직 작성한 글이 없어.</p>{% endfor %}
+</div>
+<script>
+const nav=document.querySelector('nav'),rows=[...document.querySelectorAll('.row')];
+for(const label of new Set(rows.map(r=>r.lastElementChild.textContent).filter(Boolean))){
+const b=document.createElement('button');b.textContent=label;nav.append(b)}
+nav.onclick=e=>{if(e.target.tagName!=='BUTTON')return;
+for(const b of nav.children)b.setAttribute('aria-pressed',b===e.target);
+for(const r of rows)r.hidden=e.target!==nav.firstElementChild&&r.lastElementChild.textContent!==e.target.textContent};
+</script>
+</main>
+<footer>{{ site.title }} <a href="#">맨 위로 ↑</a></footer>
+<script>
+const root=document.documentElement, mode=document.querySelector('#mode');
+root.dataset.theme=localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+mode.onclick=()=>localStorage.theme=root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+</script></body></html>
