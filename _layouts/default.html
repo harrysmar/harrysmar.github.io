@@ -12,11 +12,9 @@
 <button id="mode" aria-label="색상 모드 변경">◐</button>
 </header>
 {{ content }}
-<footer>
-{% unless page.url == '/about/' %}<a href="{{ '/about/' | relative_url }}">About ↗</a>{% endunless %}
-{% if page.layout == 'post' %}<a href="#">맨 위로 ↑</a>{% endif %}
-{% if page.url == '/about/' %}<a href="{{ '/' | relative_url }}">← 글 목록</a>{% endif %}
-</footer>
+{% if page.layout == 'post' %}
+<footer><a href="#">맨 위로 ↑</a></footer>
+{% endif %}
 <script>
 const root = document.documentElement;
 const mode = document.querySelector('#mode');
