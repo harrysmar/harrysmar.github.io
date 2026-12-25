@@ -1,20 +1,6 @@
 ---
-layout: null
+layout: default
 ---
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ site.title | escape }}</title>
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-<style>.row:first-child { border-top: 0; }</style>
-</head>
-<body>
-<header>
-<a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
-<button id="mode" aria-label="색상 모드 변경">◐</button>
-</header>
 <main aria-label="게시글 목록">
 {% for post in site.posts %}
 <a class="row" href="{{ post.url | relative_url }}">
@@ -24,11 +10,3 @@ layout: null
 </a>
 {% endfor %}
 </main>
-<script>
-const root = document.documentElement;
-const mode = document.querySelector('#mode');
-root.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-mode.onclick = () => localStorage.theme = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-</script>
-</body>
-</html>

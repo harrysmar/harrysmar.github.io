@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+<header>
+<a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+<button id="mode" aria-label="색상 모드 변경">◐</button>
+</header>
+{{ content }}
+<footer>
+{% unless page.url == '/about/' %}<a href="{{ '/about/' | relative_url }}">About ↗</a>{% endunless %}
+{% if page.layout == 'post' %}<a href="#">맨 위로 ↑</a>{% endif %}
+{% if page.url == '/about/' %}<a href="{{ '/' | relative_url }}">← 글 목록</a>{% endif %}
+</footer>
+<script>
+const root = document.documentElement;
+const mode = document.querySelector('#mode');
+root.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+mode.onclick = () => localStorage.theme = root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+</script>
+</body>
+</html>

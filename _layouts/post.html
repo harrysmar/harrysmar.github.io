@@ -1,14 +1,6 @@
-<!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ page.title | escape }} · {{ site.title }}</title>
-<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
-<body><header><a href="/">{{ site.title }}</a><button id="mode" aria-label="색상 모드 변경">◐</button></header>
+---
+layout: default
+---
 <main><article><small>{{ page.section | escape }} · {{ page.date | date: "%Y.%m.%d" }}</small>
 <h1>{{ page.title | escape }}</h1>{{ content }}
-<a href="/">← 글 목록</a></article></main>
-<footer>{{ site.title }} <a href="#">맨 위로 ↑</a></footer>
-<script>
-const root=document.documentElement, mode=document.querySelector('#mode');
-root.dataset.theme=localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-mode.onclick=()=>localStorage.theme=root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-</script></body></html>
+<a href="{{ '/' | relative_url }}">← 글 목록</a></article></main>
