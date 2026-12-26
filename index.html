@@ -8,11 +8,33 @@ layout: default
   </p>
 </div>
 <main aria-label="게시글 목록">
+<nav class="filters" aria-label="Filter posts" lang="en">
+  <button type="button" value="All" aria-pressed="true">All</button>
+  <button type="button" value="Research" aria-pressed="false">Research</button>
+  <button type="button" value="Note" aria-pressed="false">Note</button>
+</nav>
 {% for post in site.posts %}
-<a class="row" href="{{ post.url | relative_url }}">
+<a class="row" data-section="{{ post.section | escape }}" href="{{ post.url | relative_url }}">
 <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
 <strong>{{ post.title | escape }}</strong>
 {% if post.section %}<small>{{ post.section | escape }}</small>{% endif %}
 </a>
 {% endfor %}
+<p id="empty-posts" role="status" lang="en" hidden>No posts yet.</p>
 </main>
+<script>
+const filters = document.querySelectorAll('.filters button');
+const posts = document.querySelectorAll('.row');
+const emptyPosts = document.querySelector('#empty-posts');
+function filterPosts(section) {
+  filters.forEach(button => button.setAttribute('aria-pressed', button.value === section));
+  let count = 0;
+  posts.forEach(post => {
+    post.hidden = section !== 'All' && post.dataset.section !== section;
+    if (!post.hidden) count++;
+  });
+  emptyPosts.hidden = count > 0;
+}
+filters.forEach(button => button.addEventListener('click', () => filterPosts(button.value)));
+filterPosts('All');
+</script>
