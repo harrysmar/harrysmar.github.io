@@ -3,8 +3,14 @@ layout: default
 ---
 <div class="intro" lang="en">
   <p>
-    <strong>README</strong>
+    <strong>README.md</strong>
     Hi, I’m Ken. I like the universe and galaxies.
+    <span class="contacts">
+      {% if site.notion_url and site.notion_url != empty %}
+      <a href="{{ site.notion_url | escape }}">Notion ↗</a>
+      {% endif %}
+      <a href="https://github.com/harrysmar">GitHub ↗</a>
+    </span>
   </p>
 </div>
 <main aria-label="게시글 목록">
